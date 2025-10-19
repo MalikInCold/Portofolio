@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project A — Malik Akbar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060a;
+  --card:#0f1115;
+  --muted:#9aa0a6;
+  --accent-blue:#57a8ff;
+  --accent-red:#ff5b6b;
+  --accent-green:#39ff14;
+  --accent-orange:#ff9500;
+  --glass: rgba(255,255,255,0.04);
+}
+body{
+  margin:0;padding:0;font-family:'Poppins',sans-serif;background:var(--bg);color:#e6eef8;
+}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 32px;background:var(--card);
+  box-shadow:0 4px 20px rgba(0,0,0,0.6);
+}
+header .logo{display:flex;align-items:center;gap:12px;}
+header .logo img{width:56px;height:56px;border-radius:12px;object-fit:cover;}
+header nav button{
+  margin-left:10px;padding:8px 12px;border:none;border-radius:8px;
+  background:var(--glass);color:#e6eef8;cursor:pointer;
+}
+header nav button:hover{background:rgba(255,255,255,0.08);}
+header nav button.active{background:var(--accent-blue);}
+.container{display:flex;max-width:1200px;margin:20px auto;gap:20px;padding:0 32px;}
+.sidebar{width:220px;display:flex;flex-direction:column;gap:12px;}
+.sidebar button{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border:none;border-radius:10px;background:var(--glass);
+  color:#e6eef8;font-weight:600;cursor:pointer;text-align:left;transition:all 0.3s ease;
+}
+.sidebar button img{
+  width:40px;height:40px;border-radius:6px;object-fit:cover;
+}
+.sidebar button:hover{background:rgba(255,255,255,0.08);transform:scale(1.05);}
+.content{flex:1;position:relative;}
+.card{
+  background:var(--card);padding:20px;border-radius:12px;
+  box-shadow:0 6px 30px rgba(0,0,0,0.6);
+  display:flex;align-items:flex-start;gap:20px;
+  opacity:0;transform:translateY(20px);
+  transition: all 0.5s ease;
+}
+.card.show{opacity:1;transform:translateY(0);}
+.card img{
+  width:180px;height:180px;border-radius:12px;object-fit:cover;
+  box-shadow:0 0 20px rgba(0,0,0,0.6);
+  transition: all 0.5s ease;
+}
+.card-content{display:flex;flex-direction:column;gap:10px;}
+.card-content .extra-img{
+  width:120px;height:120px;border-radius:12px;object-fit:cover;box-shadow:0 0 15px rgba(0,0,0,0.5);margin-top:10px;
+}
+h1,h2{margin:0;}
+.muted{color:var(--muted);}
+.glow-blue{box-shadow:0 0 20px #57a8ff;}
+.glow-red{box-shadow:0 0 20px #ff5b6b;}
+.glow-green{box-shadow:0 0 20px #39ff14;}
+.glow-orange{box-shadow:0 0 20px #ff9500;}
+@media (max-width:768px){
+  .container { flex-direction: column; padding: 20px; }
+  .sidebar { width: 100%; flex-direction: row; overflow-x: auto; }
+  .sidebar button { flex: 1; white-space: nowrap; }
+  .card{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="Stickman.jpg" alt="Logo">
+    <div>
+      <h1>Malik Akbar</h1>
+      <p class="muted">TKJ • XB Unggulan</p>
+    </div>
+  </div>
+  <nav>
+    <button onclick="location.href='Portofolio.html'">Home</button>
+    <button onclick="location.href='projectA.html'">Project A</button>
+    <button onclick="location.href='projectB.html'">Project B</button>
+    <button onclick="location.href='projectC.html'">Project C</button>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="sidebar">
+    <h2>Karakter JJK</h2>
+    <button data-char="gojo"><img src="Gojo.jpeg" alt="Gojo"> Satoru Gojo</button>
+    <button data-char="yuji"><img src="Yuji.jpeg" alt="Yuji"> Yuji Itadori</button>
+    <button data-char="megumi"><img src="Megumi.jpeg" alt="Megumi"> Megumi Fushiguro</button>
+    <button data-char="toji"><img src="Toji.jpeg" alt="Toji"> Toji Fushiguro</button>
+  </div>
+
+  <div class="content">
+    <div class="card" id="charContent">
+      <img src="Stickman.jpg" alt="Karakter" id="charImg">
+      <div class="card-content">
+        <h2>Selamat datang!</h2>
+        <p>Project ini berisi tentang tokoh karakter dari anime JJK (Jujutsu Kaisen). Kamu bisa melihat latar belakang dan informasi tentang tokoh mereka di menu pojok kiri.</p>
+        <div id="extraImages"></div> <!-- container gambar tambahan -->
+        <p id="extraDesc"></p> <!-- container deskripsi tambahan -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const charContent = document.getElementById('charContent');
+const charImg = document.getElementById('charImg');
+const extraImages = document.getElementById('extraImages');
+const extraDesc = document.getElementById('extraDesc');
+
+const characters = {
+  gojo: {
+    name: "Satoru Gojo",
+    desc: "Gojo adalah guru termuda dan terkuat di Jujutsu Kaisen.",
+    img: "Gojo.jpeg",
+    glow: "glow-blue",
+    extraImages: ["Gojo2.jpeg","Gojo3.jpeg"],
+    extraDesc: "Gojo memiliki teknik Limitless dan Domain Expansion: Infinite Void."
+  },
+  yuji: {
+    name: "Yuji Itadori",
+    desc: "Yuji adalah protagonis utama dan wadah Sukuna.",
+    img: "Yuji.jpeg",
+    glow: "glow-red",
+    extraImages: ["Yuji2.jpeg"],
+    extraDesc: "Yuji dikenal karena keberanian dan empatinya untuk teman-temannya."
+  },
+  megumi: {
+    name: "Megumi Fushiguro",
+    desc: "Megumi adalah murid Jujutsu dengan teknik Shikigami.",
+    img: "Megumi.jpeg",
+    glow: "glow-green",
+    extraImages: ["Megumi2.jpeg"],
+    extraDesc: "Megumi sangat strategis dan cerdas dalam pertempuran."
+  },
+  toji: {
+    name: "Toji Fushiguro",
+    desc: "Toji adalah assassin hebat tanpa kemampuan kutukan, fisiknya sangat kuat.",
+    img: "Toji.jpeg",
+    glow: "glow-orange",
+    extraImages: ["Toji2.jpeg"],
+    extraDesc: "Toji menggunakan kecepatan dan kekuatan fisik untuk melawan musuh terkuat."
+  }
+};
+
+document.querySelectorAll('.sidebar button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const key = btn.getAttribute('data-char');
+    charContent.classList.remove('show');
+    setTimeout(()=>{
+      const character = characters[key];
+      charImg.src = character.img;
+      charImg.className = '';
+      charImg.classList.add(character.glow);
+      charContent.querySelector('h2').textContent = character.name;
+      charContent.querySelector('p').textContent = character.desc;
+      
+      extraImages.innerHTML = '';
+      extraDesc.textContent = '';
+      if(character.extraImages){
+        character.extraImages.forEach(src=>{
+          const img = document.createElement('img');
+          img.src = src;
+          img.className = 'extra-img';
+          extraImages.appendChild(img);
+        });
+      }
+      if(character.extraDesc){
+        extraDesc.textContent = character.extraDesc;
+      }
+
+      charContent.classList.add('show');
+    }, 300);
+  });
+});
+
+// Tampilkan card pertama saat load
+window.addEventListener('load',()=>{ charContent.classList.add('show'); });
+</script>
+
+</body>
+</html>

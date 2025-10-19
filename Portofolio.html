@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portofolio Dark Theme</title>
+<meta name="description" content="Portfolio with Jujutsu Kaisen inspired theme: dark, mystical, animated." />
+<!-- Google font (Poppins) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060a;
+  --card:#0f1115;
+  --muted:#9aa0a6;
+  --accent-blue:#57a8ff;
+  --accent-red:#ff5b6b;
+  --glass: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;padding:0;
+  font-family:'Poppins',system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(87,168,255,0.06), transparent 8%),
+              radial-gradient(800px 450px at 90% 90%, rgba(255,91,107,0.04), transparent 6%),
+              var(--bg);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:32px;
+}
+.container{max-width:1100px;margin:0 auto}
+
+/* Header */
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+.logo{display:flex;gap:12px;align-items:center}
+.mark-img{width:56px;height:56px;border-radius:12px;object-fit:cover;box-shadow:0 6px 30px rgba(87,168,255,0.08), inset 0 -6px 20px rgba(0,0,0,0.35);}
+.site-title{line-height:1}
+.site-title h1{margin:0;font-size:18px}
+.site-title p{margin:0;color:var(--muted);font-size:12px}
+nav button{margin-left:6px}
+
+/* Hero */
+.hero{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%), var(--card);
+  border-radius:14px;padding:28px;display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center;
+  box-shadow: 0 6px 40px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.02) inset;
+  position:relative;overflow:hidden
+}
+.hero:before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle at 20% 30%, rgba(87,168,255,0.03), transparent 10%),
+                   radial-gradient(circle at 80% 70%, rgba(255,91,107,0.02), transparent 8%);
+}
+.intro h2{margin:0 0 8px 0;font-size:28px}
+.intro p{margin:0;color:var(--muted)}
+.actions{margin-top:18px;display:flex;gap:12px}
+.btn{
+  padding:10px 14px;border-radius:10px;border:0;font-weight:600;cursor:pointer;background:var(--glass);color:inherit;backdrop-filter:blur(6px);
+  transition:all 0.25s ease;text-decoration:none;display:inline-block;text-align:center;
+}
+.btn:hover{background:rgba(255,255,255,0.08);transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(90deg,var(--accent-blue),#7bd2ff);color:#061224}
+.btn.primary:hover{background:linear-gradient(90deg,#7bd2ff,var(--accent-blue))}
+.avatar-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.avatar{
+  width:220px;height:220px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+  display:grid;place-items:center;font-size:120px;font-weight:700;color:rgba(255,255,255,0.06);
+  position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+  transition:box-shadow 0.4s ease;
+  animation: floatAvatar 3s ease-in-out infinite;
+}
+@keyframes floatAvatar{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,0.45);padding:6px 10px;border-radius:8px;font-size:12px}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:18px;border-radius:12px;min-height:120px;border:1px solid rgba(255,255,255,0.03);transition:all 0.3s ease;}
+.card:hover{box-shadow:0 8px 30px rgba(87,168,255,0.25);transform:translateY(-3px);}
+.card h3{margin:0 0 8px 0}
+.meta{font-size:13px;color:var(--muted)}
+.linkable:hover{text-decoration:underline;color:#57a8ff;cursor:pointer;}
+
+/* Animated cursed seal lines */
+.seal{
+  position:absolute;right:-160px;top:-50px;width:420px;height:420px;opacity:0.07;filter:blur(0.5px);
+  background:conic-gradient(from 180deg at 50% 50%, transparent 0 30%, rgba(255,91,107,0.6) 30% 32%, transparent 32% 60%, rgba(87,168,255,0.5) 60% 62%, transparent 62% 100%);
+  transform:rotate(-24deg);
+  animation:slowSpin 18s linear infinite;
+}
+@keyframes slowSpin{from{transform:rotate(-24deg)}to{transform:rotate(336deg)}}
+.seal.active{animation:sealPulse 1.2s ease-in-out infinite;opacity:0.25;}
+@keyframes sealPulse{
+  0%,100%{transform:rotate(-24deg) scale(1);opacity:0.25;}
+  50%{transform:rotate(-24deg) scale(1.05);opacity:0.35;}
+}
+
+/* Dice */
+.dice-box{display:flex;gap:12px;align-items:center}
+.dice{width:60px;height:60px;border-radius:8px;background:linear-gradient(180deg,#11161b,#0b0d10);display:grid;place-items:center;font-weight:800;cursor:pointer;user-select:none;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+.dice.spin{animation:roll 0.9s cubic-bezier(.25,.8,.25,1)}
+@keyframes roll{
+  0%{transform:rotate(0) translateY(0) scale(1)}
+  30%{transform:rotate(720deg) translateY(-12px) scale(1.1)}
+  100%{transform:rotate(1440deg) translateY(0) scale(1)}
+}
+
+/* Footer */
+footer{margin-top:26px;color:var(--muted);font-size:13px}
+
+/* Responsive */
+@media (max-width:980px){.hero{grid-template-columns:1fr 280px}}
+@media (max-width:820px){.hero{grid-template-columns:1fr} .avatar{width:160px;height:160px} .grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr} .avatar{width:140px;height:140px}}
+
+/* Subtle glows */
+.glow-blue{box-shadow:0 6px 30px rgba(87,168,255,0.12)}
+.glow-red{box-shadow:0 6px 30px rgba(255,91,107,0.12)}
+
+/* small utility */
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="logo">
+    <img src="Stickman.jpg" alt="Logo" class="mark-img">
+    <div class="site-title">
+      <h1>Malik Akbar</h1>
+      <p class="muted">TKJ • XB Unggulan</p>
+    </div>
+  </div>
+  <nav>
+    <button class="btn">About</button>
+    <button class="btn">Projects</button>
+    <button class="btn">Contact</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="intro">
+    <h2>Tentang saya</h2>
+    <p class="muted">Saya adalah pelajar dari SMK Galileo dan sedang belajar membuat website dan program. Saya ingin meningkatkan kemampuan saya dalam menggunakan vs code atau membuat website.</p>
+
+    <div class="actions">
+      <button class="btn primary">Projects</button>
+      <div class="dice-box">
+        <div class="dice" id="dice">1</div>
+        <div class="muted">Roll Dice</div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:18px">
+      <div class="card">
+        <h3>Favorite Anime</h3>
+        <div class="meta linkable" onclick="window.open('https://nimegami.id/jujutsu-kaisen-sub-indo-3/','_blank')">• Jujutsu Kaisen</div>
+        <div class="meta linkable" onclick="window.open('https://nimegami.id/code-geass-fukkatsu-no-lelouch-sub-indo/','_blank')">• Code Geass</div>
+        <div class="meta linkable" onclick="window.open('https://nimegami.id/naruto-shippuuden-movie-1-sub-indo/','_blank')">• Naruto</div>
+      </div>
+      <div class="card">
+        <h3>Favorite Donghua</h3>
+        <div class="meta linkable" onclick="window.open('https://reynime.my.id/series/11/renegade-immortal','_blank')">• Renegade Immortal</div>
+        <div class="meta linkable" onclick="window.open('https://reynime.my.id/series/4/perfect-world','_blank')">• Perfect World</div>
+        <div class="meta linkable" onclick="window.open('https://reynime.my.id/series/51/jade-dynasty-musim-ke-3','_blank')">• Jade Dynasty</div>
+        <div class="meta linkable" onclick="window.open('https://reynime.my.id/series/1/battle-through-the-heaven-s5','_blank')">• BTTH</div>
+      </div>
+      <div class="card">
+        <h3>Favorite Manhwa</h3>
+        <div class="meta linkable" onclick="window.open('https://07.shinigami.asia/series/5b785cc3-edb0-489e-8c78-d199e6543413','_blank')">• Academy' Undercover</div>
+        <div class="meta linkable" onclick="window.open('https://07.shinigami.asia/series/d3b05787-4c8e-42bb-ba9a-6b2fafd92f3c','_blank')">• Nano Machine</div>
+        <div class="meta linkable" onclick="window.open('https://07.shinigami.asia/series/a1529ab1-5e71-43d6-bb77-754cb6338b67','_blank')">• Looksim</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="avatar-wrap">
+    <div class="avatar glow-blue" id="avatar">
+      <img src="Gojo.jpeg" alt="Avatar">
+    </div>
+    <div class="meta muted">Interactive objects</div>
+    <div style="display:flex;gap:10px">
+      <button class="btn" id="sealBtn">Activate Seal</button>
+      <button class="btn" id="glowToggle">Toggle Red Glow</button>
+    </div>
+  </div>
+
+  <div class="seal" id="seal"></div>
+</section>
+
+<section style="display:flex;gap:18px;margin-top:18px;align-items:flex-start">
+  <div style="flex:1">
+    <h3>Project Saya</h3>
+    <div class="grid">
+      <div class="card project-card"><h3>Project A</h3><a href="projectA.html" target="_blank" class="btn">Klik Disini</a></div>
+      <div class="card project-card"><h3>Project B</h3><a href="projectB.html" target="_blank" class="btn">Klik Disini</a></div>
+      <div class="card project-card"><h3>Project C</h3><a href="projectC.html" target="_blank" class="btn">Klik Disini</a></div>
+    </div>
+  </div>
+  <aside style="width:260px">
+    <div class="card">
+      <h3>Contact</h3>
+      <p class="meta">Gmail: malikakbar6529@gmail.com</p>
+      <p class="meta">Instagram: rednz17</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>Stats</h3>
+      <p class="meta">Experience: 3 years</p>
+      <p class="meta">Availability: Open for hire</p>
+    </div>
+  </aside>
+</section>
+
+<footer>
+  <div>© 2025 Malik Akbar — inspired by Jujutsu Kaisen (fan-themed). Replace text & images to personalize.</div>
+</footer>
+</div>
+
+<script>
+// Dice roll
+const dice = document.getElementById('dice');
+dice.addEventListener('click', ()=>{
+  dice.classList.remove('spin');
+  void dice.offsetWidth;
+  dice.classList.add('spin');
+  const value = Math.floor(Math.random()*6) + 1;
+  setTimeout(()=> dice.textContent = value, 300);
+});
+
+// Seal activation
+const seal = document.getElementById('seal');
+const sealBtn = document.getElementById('sealBtn');
+sealBtn.addEventListener('click', ()=>{
+  seal.classList.toggle('active');
+});
+
+// Toggle red glow on avatar
+const avatar = document.getElementById('avatar');
+const glowToggle = document.getElementById('glowToggle');
+glowToggle.addEventListener('click', ()=>{
+  avatar.classList.toggle('glow-red');
+  avatar.classList.toggle('glow-blue');
+});
+</script>
+</body>
+</html>
